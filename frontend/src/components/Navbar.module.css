@@ -1,0 +1,243 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding: 1.1rem 0;
+  backdrop-filter: blur(16px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+:global(:root[data-theme='dark']) .inner {
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand small {
+  display: block;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.68rem;
+  color: var(--color-text-soft);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand .brandSubtleCompact {
+  display: none !important;
+}
+
+.brandIcon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 1rem;
+  background: linear-gradient(140deg, var(--color-primary), #ff8c72);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(255, 107, 107, 0.28);
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navLink {
+  padding: 0.55rem 0.65rem;
+  border-radius: 999px;
+  color: var(--color-text-soft);
+  font-weight: 800;
+  font-size: 0.95rem;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.navLink:hover,
+.active {
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--color-primary-deep);
+  transform: translateY(-1px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.utilityGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.utilityButton {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.58rem 0.78rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.profileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.35rem 0.58rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.18);
+  min-width: 0;
+  max-width: 8.6rem;
+}
+
+.profileChip span {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.profileChip small {
+  display: none;
+  color: var(--color-text-soft);
+  text-transform: capitalize;
+}
+
+.profileChip .profileMeta small {
+  display: none !important;
+}
+
+.profileMeta {
+  min-width: 0;
+}
+
+.profileMeta strong {
+  display: block;
+  max-width: 5.4rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.authCtas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logoutButton {
+  padding: 0.58rem 0.88rem;
+  font-size: 0.95rem;
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .inner {
+    border-radius: 24px;
+    align-items: flex-start;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-strong);
+  }
+
+  .panel {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 1rem;
+    left: 1rem;
+    display: none;
+    padding: 1rem;
+    border-radius: 24px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--color-shadow);
+  }
+
+  .panelOpen {
+    display: grid;
+  }
+
+  .nav,
+  .controls,
+  .utilityGroup,
+  .authCtas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profileChip {
+    max-width: 100%;
+  }
+
+  .profileMeta strong {
+    max-width: none;
+  }
+}
+
+@media (max-width: 1320px) {
+  .brand small {
+    display: none;
+  }
+
+  .profileChip {
+    max-width: 9.5rem;
+  }
+
+  .profileMeta small {
+    display: none;
+  }
+}
